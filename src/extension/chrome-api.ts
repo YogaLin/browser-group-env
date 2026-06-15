@@ -77,6 +77,35 @@ export async function createBindingForCurrentGroup(envId: string): Promise<Group
   return createBindingForGroup(envId, currentGroup);
 }
 
+/**
+ * 为当前 active tab 创建 Env 绑定；如果 tab 尚未分组，则先创建一个 Chrome Tab Group。
+ */
+export async function createBindingForCurrentTabGroup(
+  envId: string,
+  preferredTitle: string
+): Promise<GroupBinding | undefined> {
+  if (!hasChromeTabs()) {
+    return createBindingForCurrentGroup(envId);
+  }
+
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!tab?.id || tab.windowId === undefined) {
+    return undefined;
+  }
+
+  let groupId = tab.groupId;
+  if (groupId === undefined || groupId === chrome.tabGroups.TAB_GROUP_ID_NONE) {
+    groupId = await chrome.tabs.group({ tabIds: tab.id });
+    const title = preferredTitle.trim();
+    if (title) {
+      await chrome.tabGroups.update(groupId, { title });
+    }
+  }
+
+  const group = await getGroupInfo(groupId);
+  return createBindingForGroup(envId, group);
+}
+
 export async function createBindingForGroup(
   envId: string,
   group: AvailableTabGroup

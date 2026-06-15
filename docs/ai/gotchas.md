@@ -42,6 +42,8 @@ Env Template 只用于一次性生成 Env 的过滤条件和请求头。应用�
 
 模板请求头可以配置应用时取值来源，例如 XPath 或 CSS selector。取值只发生在应用模板时：读取成功则写入普通 HeaderRule 的 `value`，读取失败则保留模板里的静态 fallback value。Options 页应用模板必须使用打开页面时传入的 source tab id，否则会读到配置页 DOM。
 
+新建 Env 时必须尝试得到一个可绑定的当前 Tab Group：如果 active tab 已在组内，绑定该组；如果 active tab 未分组，先用 `chrome.tabs.group` 为这个 tab 创建新组，并用 Env 名称设置组标题，再保存 binding。不要把“当前没有 Tab Group”当成只能创建未绑定 Env 的状态。
+
 ## Workspace 不是请求规则
 
 Env Workspace 用来记录当前环境常用片段、待办和备注，属于 Env 级 UI 辅助数据。Global Workspace 用来记录跨所有 Env 展示的全局片段，属于 GlobalState 级 UI 辅助数据。不要把任何 Workspace item 编译成 Header、Query 或 DNR 规则；复制、打开链接和勾选待办只应更新 `chrome.storage.local` 中的 Workspace 数据。

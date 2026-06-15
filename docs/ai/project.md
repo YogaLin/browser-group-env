@@ -46,6 +46,7 @@ MVP 暂不包含：
 ## Main Capabilities
 
 - 为预发环境创建 Env。
+- 新建 Env 时，如果当前 active tab 不在任何 Chrome Tab Group 中，插件会先把该 tab 创建为新的 Tab Group，再把 Env 绑定到这个组。
 - 创建和应用用户自定义模板，模板可一次性生成过滤条件和请求头；模板请求头可配置应用时从当前页面读取值。
 - 将一个 Env 绑定到一个或多个 Chrome Tab Group。
 - Env 可以按 Tab Group 生效，也可以配置为全局生效、与 Tab Group 无关。

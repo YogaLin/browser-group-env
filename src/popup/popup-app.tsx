@@ -24,6 +24,7 @@ import {
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   createBindingForCurrentGroup,
+  createBindingForCurrentTabGroup,
   createBindingForGroup,
   getActiveContext,
   openTemplateManagerPage,
@@ -2997,11 +2998,9 @@ async function createEnvForCurrentContext(
       [env.id]: env
     }
   };
-  if (context.groupKey) {
-    const binding = await createBindingForCurrentGroup(env.id);
-    if (binding) {
-      nextState = replaceGroupBinding(nextState, binding);
-    }
+  const binding = await createBindingForCurrentTabGroup(env.id, env.name);
+  if (binding) {
+    nextState = replaceGroupBinding(nextState, binding);
   }
   return nextState;
 }
